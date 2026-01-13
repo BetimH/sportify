@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <script src="https://kit.fontawesome.com/7019fddeed.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css"/>
+  <style>
+    body{
+        overflow-x: hidden;
+        font-family: 'Poppins', sans-serif;
+        background: #020617;
+        color: #e5e7eb;
+    }
+    .navbar{
+        border-bottom: 1px solid rgba(148, 163, 184, 0.4);
+        background: linear-gradient(to bottom, rgba(15,23,42,0.9), rgba(15,23,42,0.2));
+        backdrop-filter: blur(18px);
+    }
+    .navbar .nav-link{
+      font-weight: 500;
+    }
+    .navbar .nav-link.active{
+      border-bottom: 2px solid #22c55e;
+      border-radius: 0;
+    }
+    .search-container{
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15,23,42,0.65);
+      border-radius: 999px;
+      padding-inline: 0.5rem;
+      border: 1px solid rgba(148,163,184,0.5);
+    }
+    .search-input{
+      border: none;
+      box-shadow: none !important;
+    }
+    .search-input::placeholder{
+      color: rgba(209, 213, 219, 0.7);
+      font-size: 0.9rem;
+    }
+    .search-input:focus{
+      outline: none;
+      box-shadow: none;
+    }
+    .search-btn{
+      border-radius: 999px;
+      border: none;
+    }
+    .search-btn i{
+      font-size: 1.1rem;
+    }
+    #languageSelect{
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,184,0.7) !important;
+      padding-inline: 0.75rem;
+      font-size: 0.8rem;
+    }
+
+    .aside{
+        border-left: 1px solid rgba(148,163,184,0.4);
+        background: radial-gradient(circle at top, rgba(56,189,248,0.08), transparent);
+    }
+    .aside-img{
+        border: 1px solid rgba(148,163,184,0.7);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .aside-img:hover{
+        transform: translateY(-3px) scale(1.03);
+        border-color: #22c55e;
+        box-shadow: 0 0 18px rgba(34,197,94,0.35);
+    }
+
+    .hero{
+        background-image: url(images/bggg.jpg);
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-color: rgba(0, 0, 0, 0.7);
+        background-blend-mode: darken;
+        background-attachment: fixed;
+    }
+    .main-text h1{
+      text-shadow: 0 0 28px rgba(0,0,0,0.9);
+    }
+    .mainbtn, .continue{
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(15,23,42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.7) !important;
+      color: #e5e7eb;
+      border-radius: 999px;
+      padding: 0.45rem 1.2rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: all 0.25s ease;
+    }
+    .mainbtn:hover, .continue:hover{
+      transform: translateY(-2px);
+      background: rgba(34,197,94, 0.15);
+      border-color: #22c55e !important;
+      box-shadow: 0 0 20px rgba(34,197,94,0.45);
+    }
+    .continue{
+      font-weight: 500;
+    }
+    .count-content{
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(15,23,42,0.75);
+      border-radius: 1.25rem;
+      padding: 1.25rem 1.5rem;
+      border: 1px solid rgba(148,163,184,0.6);
+      box-shadow: 0 28px 60px rgba(15,23,42,0.9);
+    }
+    .countdown span{
+      font-size: 1.8rem;
+    }
+    .countdown small{
+      color: #9ca3af;
+      font-size: 0.8rem !important;
+    }
+    .carousel-inner img{
+      max-height: 260px;
+      object-fit: cover;
+    }
+
+    /* ====== CONTENT SECTIONS ====== */
+    .section-wrapper{
+      background: radial-gradient(circle at top, rgba(34,197,94,0.08), rgba(15,23,42,1));
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+    .section-title{
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+    .section-heading{
+      font-weight: 700;
+      font-size: 1.7rem;
+    }
+    .badge-live{
+      background: #ef4444;
+      color: white;
+      font-size: 0.7rem;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .news-card{
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(15,23,42,0.9);
+      border-radius: 1.25rem;
+      border: 1px solid rgba(55,65,81,0.9);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      height: 100%;
+    }
+    .news-card:hover{
+      transform: translateY(-6px);
+      border-color: #22c55e;
+      box-shadow: 0 24px 55px rgba(15,23,42,0.95);
+    }
+    .news-card img{
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .news-card-body{
+      padding: 1.1rem 1.2rem 1.2rem 1.2rem;
+    }
+    .news-meta{
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+    .news-card-title{
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-top: 0.35rem;
+      margin-bottom: 0.25rem;
+    }
+    .news-card-text{
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .latest-item{
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(31,41,55,0.9);
+    }
+    .latest-item:last-child{
+      border-bottom: none;
+    }
+    .latest-time{
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+    .latest-title{
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .latest-tag{
+      font-size: 0.7rem;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.1);
+      color: #22c55e;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* LEFT CATEGORY SIDEBAR */
+    .sport-sidebar .list-group-item{
+      background: transparent;
+      border: 1px solid rgba(55,65,81,0.9);
+      color: #9ca3af;
+      margin-bottom: 0.35rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .sport-sidebar .list-group-item span.badge{
+      background: rgba(15,23,42,0.9);
+      border-radius: 999px;
+      font-size: 0.7rem;
+    }
+    .sport-sidebar .list-group-item:hover{
+      border-color: #22c55e;
+      color: #e5e7eb;
+    }
+    .sport-sidebar .list-group-item.active{
+      background: rgba(34,197,94,0.12);
+      border-color: #22c55e;
+      color: #e5e7eb;
+    }
+
+    .match-card{
+      border-radius: 1rem;
+      border: 1px solid rgba(55,65,81,1);
+      padding: 0.9rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      backdrop-filter: blur(16px);
+      background: rgba(15,23,42,0.95);
+    }
+    .match-team{
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      font-weight: 500;
+    }
+    .match-league{
+      font-size: 0.7rem;
+      color: #9ca3af;
+    }
+    .match-time{
+      font-size: 0.8rem;
+      color: #d1d5db;
+    }
+    .match-status{
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #22c55e;
+    }
+
+    .trending-list li{
+      padding: 0.45rem 0;
+      font-size: 0.87rem;
+      border-bottom: 1px dashed rgba(55,65,81,0.9);
+    }
+    .trending-list li:last-child{
+      border-bottom: none;
+    }
+
+    /* FEATURED VIDEOS */
+    .video-card{
+      border-radius: 1.2rem;
+      overflow: hidden;
+      border: 1px solid rgba(55,65,81,1);
+      background: rgba(15,23,42,0.95);
+      backdrop-filter: blur(16px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      height: 100%;
+    }
+    .video-card:hover{
+      transform: translateY(-5px);
+      border-color: #22c55e;
+      box-shadow: 0 24px 55px rgba(15,23,42,0.95);
+    }
+    .video-thumb{
+      position: relative;
+    }
+    .video-thumb img{
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .video-play{
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-play button{
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(15,23,42,0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 32px rgba(0,0,0,0.7);
+    }
+
+    /* LEAGUE CARDS */
+    .league-card{
+      border-radius: 1.1rem;
+      border: 1px solid rgba(55,65,81,1);
+      padding: 1rem;
+      background: rgba(15,23,42,0.95);
+      backdrop-filter: blur(14px);
+      height: 100%;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .league-card:hover{
+      transform: translateY(-4px);
+      border-color: #22c55e;
+      box-shadow: 0 20px 40px rgba(15,23,42,0.9);
+    }
+    .league-badge{
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.08);
+      color: #a5b4fc;
+    }
+
+    /* STANDINGS */
+    .standings-card{
+      border-radius: 1.1rem;
+      border: 1px solid rgba(55,65,81,1);
+      background: rgba(15,23,42,0.95);
+      backdrop-filter: blur(14px);
+      padding: 1.25rem 1.25rem 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    .standings-card h5{
+      margin-bottom: 0.2rem;
+    }
+    .standings-card small{
+      color: #9ca3af;
+    }
+    .standings-card table{
+      margin-top: 0.7rem;
+      font-size: 0.8rem;
+    }
+    .standings-card table thead{
+      font-size: 0.75rem;
+      color: #9ca3af;
+    }
+    .standings-card tbody tr:first-child{
+      background: rgba(34,197,94,0.18);
+    }
+    .standings-card tbody tr:nth-child(2){
+      background: rgba(56,189,248,0.12);
+    }
+    .standings-card tbody tr td{
+      border-color: rgba(31,41,55,1) !important;
+    }
+
+    footer{
+      border-top: 1px solid rgba(55,65,81,1);
+      background: #020617;
+      font-size: 0.85rem;
+    }
+    footer a{
+      color: #9ca3af;
+      text-decoration: none;
+    }
+    footer a:hover{
+      color: #e5e7eb;
+    }
+
+    @media (max-width: 991.98px){
+      .hero .col-6{
+        width: 100%;
+      }
+      .hero{
+        background-color: #020617 !important;
+      }
+      .hero .col-4.offset-1{
+        width: 100%;
+        margin-left: 0 !important;
+        padding-inline: 1.5rem;
+        margin-bottom: 2.5rem;
+      }
+      .aside{
+        display: none;
+      }
+      .main-text{
+        padding-top: 6rem;
+      }
+      
+    }
+  </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg position-absolute w-100" data-aos="fade-down" data-aos-duration="1000">
+  <div class="container-fluid">
+    <a class="navbar-brand text-light" href="#">
+      <img src="images/sn.svg" style="max-width: 55px;" alt="" srcset="">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="fa fa-bars text-light fa-xl"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link active text-white" aria-current="page" href="#news">News</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#matches">Matches</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#standings">Standings</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="#leagues">Leagues</a>
+        </li>
+      </ul>
+
+      <form class=" align-items-center me-3 search-container d-none d-lg-flex">
+        <input class="form-control bg-transparent text-white search-input" type="search" placeholder="Search..." aria-label="Search">
+        <button class="btn search-btn text-light me-1" type="submit">
+          <i class="fa-brands fa-searchengin"></i>
+        </button>
+      </form>
+
+      <select class="form-select form-select-sm bg-transparent text-white border-0 ms-2 d-none d-lg-block"
+              style="width: auto;" id="languageSelect">
+        <option value="en" selected>EN</option>
+        <option value="al">AL</option>
+        <option value="mk">MK</option>
+      </select>
+
+    </div>
+  </div>
+</nav>
+
+    <div class="container-fluid bg-dark hero w-100">
+        <div class="row min-vh-100 d-flex align-items-lg-center">
+            <div class="col col-lg-6 offset-lg-1 mt-5 mt-lg-0">
+                <div class="main-text w-100 d-flex justify-content-center align-items-center align-items-lg-start flex-column text-center text-lg-start" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+                  <img src="images/sn.svg" style="max-width: 180px;" class="d-block d-lg-none" alt="" srcset="">
+                    <h1 class="display-1 text-light" data-aos="fade-right" data-aos-duration="1000">
+                        All sports news
+                    </h1>
+                    <p class="pe-3 text-light mb-5" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">Stay updated with football, basketball, volleyball, hockey and more — live scores, transfer rumours and breaking stories from all major leagues.</p>
+                    <div class="row ms-lg-0"data-aos="fade-right" data-aos-duration="1000" data-aos-delay="500">
+                        <div class="col">
+                            <button class="btn mainbtn text-light border-0 rounded-5">
+                                Football
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button class="btn mainbtn text-light border-0 rounded-5 px-3">
+                                Basketball
+                            </button>
+                        </div>
+                        <div class="col">
+                            <button class="btn mainbtn text-light border-0 rounded-5 px-3">
+                                Hockey
+                            </button>
+                        </div>
+                    </div>
+                    <button class="btn-secondary continue btn ms-3 mt-5 d-none d-lg-block" id="continueBtn">
+                      <i class="fa-solid fa-bolt me-2"></i>Continue to latest news
+                    </button>
+                </div>
+            </div>
+            
+            <div class="col-12 col-lg-4 mt-5 mt-lg-0  d-flex flex-column  justify-content-center" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+              <p class="text-uppercase small text-white-50 mt-5">Next big match starts in</p>
+
+                <div class="count-content d-flex flex-column my-1">
+                    <div class="countdown d-flex justify-content-around fw-bold text-white">
+                      <div><span id="days">00</span><small class="d-block fs-4 fw-normal">Days</small></div>
+                      <div><span id="hours">00</span><small class="d-block fs-4 fw-normal">Hours</small></div>
+                      <div><span id="minutes">00</span><small class="d-block fs-4 fw-normal">Minutes</small></div>
+                      <div><span id="seconds">00</span><small class="d-block fs-4 fw-normal">Seconds</small></div>
+                    </div>
+                </div>
+                <div class="d-flex align-items-center justify-content-between">
+                  <h5 class="text-white mt-3 mb-2">PSG vs Real Madrid</h5>
+                  <span class="badge-live mt-3">Big Match</span>
+                </div>
+                <p class="text-white-50 small mb-3">UEFA Champions League • Parc des Princes • 21:00 CET</p>
+                <div id="carouselExampleIndicators" class="carousel slide py-3 p-lg-0">
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                    <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                  </div>
+                  <div class="carousel-inner  rounded-3">
+                    <div class="carousel-item active">
+                      <img src="images/match.png" class="d-block w-100" alt="...">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="images/match11.jpg" class="d-block w-100 img-fluid" alt="...">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="images/match3.jpg" class="d-block w-100 img-fluid" alt="...">
+                    </div>
+                  </div>
+                  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                  </button>
+                </div>
+            </div>
+
+           
+        </div>
+    </div>
+
+    <!-- =========== NEWS SECTION WITH LEFT CATEGORIES =========== -->
+    <section class="section-wrapper" id="news">
+      <div class="container-lg">
+        <div class="row mb-4">
+          <div class="col-12">
+            <p class="section-title mb-1" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">News</p>
+            <h2 class="section-heading mb-0" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="500">Top news & latest stories</h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- LEFT CATEGORY SIDEBAR -->
+          <div class="col-lg-3" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+            <p class="section-title mb-2" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="500">Categories</p>
+            <div class="list-group sport-sidebar">
+              <button class="list-group-item sport-link active" data-sport="all">
+                <span>All sports</span>
+                <span class="badge">12</span>
+              </button>
+              <button class="list-group-item sport-link" data-sport="football">
+                <span>Football</span>
+                <span class="badge">5</span>
+              </button>
+              <button class="list-group-item sport-link" data-sport="basketball">
+                <span>Basketball</span>
+                <span class="badge">3</span>
+              </button>
+              <button class="list-group-item sport-link" data-sport="volleyball">
+                <span>Volleyball</span>
+                <span class="badge">2</span>
+              </button>
+              <button class="list-group-item sport-link" data-sport="hockey">
+                <span>Hockey</span>
+                <span class="badge">2</span>
+              </button>
+              <button class="list-group-item sport-link" data-sport="ufc">
+                <span>UFC</span>
+                <span class="badge">7</span>
+              </button>
+              <button class="list-group-item sport-link" data-sport="boxing">
+                <span>boxing</span>
+                <span class="badge">2</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT CONTENT: PAGES PER SPORT -->
+          <div class="col-lg-9" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+
+            <!-- ALL SPORTS PAGE -->
+            <div class="sport-page" data-sport="all">
+              <div class="row g-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                <div class="col-lg-7">
+                  <article class="news-card d-flex flex-column h-100">
+                    <img src="images/thumb.jpg" alt="">
+                    <div class="news-card-body">
+                      <div class="d-flex justify-content-between align-items-center">
+                        <span class="news-meta">Champions League • 2h ago</span>
+                        <span class="latest-tag">Breaking</span>
+                      </div>
+                      <h3 class="news-card-title">Last-minute winner seals dramatic comeback in Paris</h3>
+                      <p class="news-card-text mb-3">Real Madrid complete an incredible second-half comeback against PSG with a stunning goal in added time, booking their place in the next round of the Champions League.</p>
+                      <button class="btn mainbtn btn-sm mt-auto">
+                        Read full story <i class="fa-solid fa-arrow-right-long ms-1"></i>
+                      </button>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="col-lg-5">
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <article class="news-card d-flex flex-row">
+                        <div class="flex-shrink-0" style="width: 40%;">
+                          <img src="images/bg1.jpg" class="img-fluid" style="min-height: 100%;" alt="">
+                        </div>
+                        <div class="news-card-body">
+                          <span class="news-meta">NBA • 35 min ago</span>
+                          <h3 class="news-card-title">Star drops 52 points in overtime thriller</h3>
+                          <p class="news-card-text mb-2">Point guard delivers career-high performance win</p>
+                        </div>
+                      </article>
+                    </div>
+                    <div class="col-12">
+                      <article class="news-card d-flex flex-row">
+                        <div class="flex-shrink-0" style="width: 40%;">
+                          <img src="images/bg.png" style="min-height:100%" alt="">
+                        </div>
+                        <div class="news-card-body">
+                          <span class="news-meta">Volleyball • 1h ago</span>
+                          <h3 class="news-card-title">National team qualifies for the World Championship</h3>
+                          <p class="news-card-text mb-2">Straight-set victory sends them to the tournament for the first time in 12 years.</p>
+                        </div>
+                      </article>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Latest & Trending shared -->
+              <div class="row mt-5 g-4">
+                <div class="col-lg-6">
+                  <p class="section-title mb-1">Latest</p>
+                  <h3 class="h5 mb-3">Latest news</h3>
+                  
+                  <div class="latest-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="latest-title">Big transfer rumour: top striker linked with Premier League move</span>
+                      <span class="latest-tag">Football</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                      <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 12 min ago</span>
+                      <span class="small" style="color: gray;">Transfers</span>
+                    </div>
+                  </div>
+
+                  <div class="latest-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="latest-title">Coach reacts after controversial referee decision</span>
+                      <span class="latest-tag">Basketball</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                      <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 28 min ago</span>
+                      <span class="small" style="color: gray;">Post-match</span>
+                    </div>
+                  </div>
+
+                  <div class="latest-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="latest-title">Hockey star ruled out for 6 weeks with injury</span>
+                      <span class="latest-tag">Hockey</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                      <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 1 h ago</span>
+                      <span class="small" style="color: gray;">Injury update</span>
+                    </div>
+                  </div>
+
+                  <div class="latest-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <span class="latest-title">Underdog shocks favourites in cup semi-final</span>
+                      <span class="latest-tag">Football</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-1">
+                      <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 2 h ago</span>
+                      <span class="small" style="color: gray;">Cup</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-3" id="matches">
+                  <p class="section-title mb-1">Matches</p>
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h3 class="h5 mb-0">Match center</h3>
+                    <span class="badge-live">Live</span>
+                  </div>
+
+                  <div class="match-card mb-3">
+                    <div class="match-team">
+                      <span>PSG vs Real Madrid</span>
+                      <span class="match-league">Champions League</span>
+                    </div>
+                    <div class="text-end">
+                      <div class="match-time">21:00 • Today</div>
+                      <div class="match-status">Preview</div>
+                    </div>
+                  </div>
+
+                  <div class="match-card mb-3">
+                    <div class="match-team">
+                      <span>Barcelona vs Bayern</span>
+                      <span class="match-league">Champions League</span>
+                    </div>
+                    <div class="text-end">
+                      <div class="match-time">Tomorrow • 20:45</div>
+                      <div class="match-status" style="color:#facc15;">Upcoming</div>
+                    </div>
+                  </div>
+
+                  <div class="match-card mb-3">
+                    <div class="match-team">
+                      <span>Lakers vs Warriors</span>
+                      <span class="match-league">NBA</span>
+                    </div>
+                    <div class="text-end">
+                      <div class="match-time">Live • Q3</div>
+                      <div class="match-status" style="color:#ef4444;">Live</div>
+                    </div>
+                  </div>
+
+                  <button class="btn mainbtn btn-sm w-100 mt-1">
+                    View all matches
+                  </button>
+                </div>
+
+                <div class="col-lg-3">
+                  <p class="section-title mb-1">Trending</p>
+                  <h3 class="h5 mb-3">Trending topics</h3>
+
+                  <ul class="list-unstyled trending-list mb-4">
+                    <li>#UCLDraw</li>
+                    <li>#MVPRace</li>
+                    <li>#TransferWindow</li>
+                    <li>#DerbyDay</li>
+                    <li>#WorldChampionship</li>
+                  </ul>
+
+                  <p class="section-title mb-2">Newsletter</p>
+                  <p class="small mb-2" style="color: gray;">Get the biggest sports stories straight to your inbox.</p>
+                  <form class="d-flex flex-column gap-2">
+                    <input type="email" class="form-control bg-transparent text-white border-secondary" placeholder="Enter your email">
+                    <button type="submit" class="btn mainbtn w-100">
+                      Subscribe <i class="fa-regular fa-paper-plane ms-1"></i>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- BOXING PAGE -->
+<div class="sport-page d-none" data-sport="boxing">
+  <p class="section-title mb-1">Boxing</p>
+  <h3 class="h5 mb-4">Boxing news & fight coverage</h3>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-6">
+      <article class="news-card">
+        <img src="images/boxing1.jpg" alt="">
+        <div class="news-card-body">
+          <span class="news-meta">Heavyweight division • 45 min ago</span>
+          <h3 class="news-card-title">Unified title bout officially confirmed</h3>
+          <p class="news-card-text mb-2">
+            Two undefeated champions agree to clash later this summer.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-md-6">
+      <article class="news-card">
+        <img src="images/boxing2.jpg" alt="">
+        <div class="news-card-body">
+          <span class="news-meta">Fight recap</span>
+          <h3 class="news-card-title">Veteran outpoints challenger in 12-round war</h3>
+          <p class="news-card-text mb-2">
+            Judges score the bout unanimously after a tactical showdown.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <p class="section-title mb-2">Latest updates</p>
+
+  <div class="latest-item">
+    <span class="latest-title">Promoter announces global tour dates</span>
+    <div class="d-flex justify-content-between mt-1">
+      <span class="latest-time">
+        <i class="fa-regular fa-clock me-1"></i> 2 h ago
+      </span>
+      <span class="small text-muted">Announcement</span>
+    </div>
+  </div>
+
+  <div class="latest-item">
+    <span class="latest-title">Former world champion makes surprise comeback</span>
+    <div class="d-flex justify-content-between mt-1">
+      <span class="latest-time">
+        <i class="fa-regular fa-clock me-1"></i> 6 h ago
+      </span>
+      <span class="small text-muted">Breaking</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- UFC PAGE -->
+<div class="sport-page d-none" data-sport="ufc">
+  <p class="section-title mb-1">UFC</p>
+  <h3 class="h5 mb-4">UFC news & fight results</h3>
+
+  <div class="row g-4 mb-4">
+    <div class="col-md-7">
+      <article class="news-card">
+        <img src="images/ufc1.jpg" alt="">
+        <div class="news-card-body">
+          <span class="news-meta">UFC 302 • 22 min ago</span>
+          <h3 class="news-card-title">Champion retains belt with fourth-round submission</h3>
+          <p class="news-card-text mb-3">
+            A dominant grappling display ends the fight after a tight opening.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="col-md-5">
+      <article class="news-card">
+        <div class="news-card-body">
+          <span class="news-meta">Fight Night</span>
+          <h3 class="news-card-title">Rising contender scores brutal knockout</h3>
+          <p class="news-card-text mb-2">
+            A perfectly timed right hand seals the fastest KO of the night.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <p class="section-title mb-2">Quick hits</p>
+
+  <div class="latest-item">
+    <span class="latest-title">Title eliminator bout announced for July</span>
+    <div class="d-flex justify-content-between mt-1">
+      <span class="latest-time">
+        <i class="fa-regular fa-clock me-1"></i> 1 h ago
+      </span>
+      <span class="small text-muted">Official</span>
+    </div>
+  </div>
+
+  <div class="latest-item">
+    <span class="latest-title">Former champion hints at retirement decision</span>
+    <div class="d-flex justify-content-between mt-1">
+      <span class="latest-time">
+        <i class="fa-regular fa-clock me-1"></i> 4 h ago
+      </span>
+      <span class="small text-muted">Interview</span>
+    </div>
+  </div>
+</div>
+
+            <!-- FOOTBALL PAGE -->
+            <div class="sport-page d-none" data-sport="football">
+              <p class="section-title mb-1">Football</p>
+              <h3 class="h5 mb-4">Football news & headlines</h3>
+
+              <div class="row g-4 mb-4">
+                <div class="col-md-7">
+                  <article class="news-card">
+                    <img src="images/fotball1.jpeg" alt="">
+                    <div class="news-card-body">
+                      <span class="news-meta">Premier League • 32 min ago</span>
+                      <h3 class="news-card-title">Derby ends in drama after stoppage-time penalty</h3>
+                      <p class="news-card-text mb-3">A late VAR decision hands the home side a crucial three points in the title race.</p>
+                      <button class="btn mainbtn btn-sm">Read match report</button>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-5">
+                  <article class="news-card mb-3">
+                    <div class="news-card-body">
+                      <span class="news-meta">Transfers • 1h ago</span>
+                      <h3 class="news-card-title">Top midfielder agrees personal terms with new club</h3>
+                      <p class="news-card-text mb-2">Negotiations between the two teams are in the final stages.</p>
+                      <img src="images/bg.png" class="rounded-3" alt="" srcset="">
+                    </div>
+                  </article>
+                 
+                </div>
+              </div>
+
+              <p class="section-title mb-2">More football stories</p>
+              <div class="latest-item">
+                <span class="latest-title">Champions League draw sets up huge quarter-final ties</span>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 3 h ago</span>
+                  <span class="small text-muted">UCL</span>
+                </div>
+              </div>
+              <div class="latest-item">
+                <span class="latest-title">National team announces squad for upcoming qualifiers</span>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 5 h ago</span>
+                  <span class="small text-muted">International</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- BASKETBALL PAGE -->
+            <div class="sport-page d-none" data-sport="basketball">
+              <p class="section-title mb-1">Basketball</p>
+              <h3 class="h5 mb-4">Basketball news & analysis</h3>
+
+              <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                  <article class="news-card">
+                    <img src="images/basketball1.png" alt="">
+                    <div class="news-card-body">
+                      <span class="news-meta">NBA • 20 min ago</span>
+                      <h3 class="news-card-title">Overtime classic as rivals combine for 260 points</h3>
+                      <p class="news-card-text mb-2">Both teams trade big shots in a high-scoring showdown.</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6">
+                  <article class="news-card">
+                    <img src="images/basketball2.jpg" alt="">
+                    <div class="news-card-body">
+                      <span class="news-meta">EuroLeague • 55 min ago</span>
+                      <h3 class="news-card-title">Coach praises bench depth after impressive road win</h3>
+                      <p class="news-card-text mb-2">Second unit steps up with strong defensive display.</p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <p class="section-title mb-2">Latest from the court</p>
+              <div class="latest-item">
+                <span class="latest-title">MVP ladder update: new name at the top</span>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 1 h ago</span>
+                  <span class="small text-muted">Power rankings</span>
+                </div>
+              </div>
+              <div class="latest-item">
+                <span class="latest-title">Rookie records first career triple-double</span>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 2 h ago</span>
+                  <span class="small text-muted">Rookies</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- VOLLEYBALL PAGE -->
+            <div class="sport-page d-none" data-sport="volleyball">
+              <p class="section-title mb-1">Volleyball</p>
+              <h3 class="h5 mb-4">Volleyball news & results</h3>
+
+              <div class="row g-4 mb-4">
+                <div class="col-md-7">
+                  <article class="news-card">
+                    <img src="images/volleyball1.jpg" alt="">
+                    <div class="news-card-body">
+                      <span class="news-meta">World Championship • 40 min ago</span>
+                      <h3 class="news-card-title">National team books ticket to the final round</h3>
+                      <p class="news-card-text mb-3">A dominant performance in the decisive match secures qualification.</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-5">
+                  <article class="news-card">
+                    <div class="news-card-body">
+                      <span class="news-meta">League</span>
+                      <h3 class="news-card-title">Top seeds continue unbeaten streak</h3>
+                      <p class="news-card-text mb-2">League leaders remain perfect after hard-fought five-set win.</p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <p class="section-title mb-2">Quick hits</p>
+              <div class="latest-item">
+                <span class="latest-title">Tournament organizers announce new prize pool</span>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 3 h ago</span>
+                  <span class="small text-muted">Official</span>
+                </div>
+              </div>
+            </div>
+
+
+            
+
+            <!-- HOCKEY PAGE -->
+            <div class="sport-page d-none" data-sport="hockey">
+              <p class="section-title mb-1">Hockey</p>
+              <h3 class="h5 mb-4">Hockey news & updates</h3>
+
+              <div class="row g-4 mb-4">
+                <div class="col-md-6">
+                  <article class="news-card">
+                    <img src="images/hockey1.jpg" alt="">
+                    <div class="news-card-body">
+                      <span class="news-meta">NHL • 18 min ago</span>
+                      <h3 class="news-card-title">Overtime winner keeps playoff hopes alive</h3>
+                      <p class="news-card-text mb-2">The home side scores with 30 seconds left in OT to stay in the race.</p>
+                    </div>
+                  </article>
+                </div>
+                <div class="col-md-6">
+                  <article class="news-card">
+                    <img src="images/hockey2.jpg" alt="">
+                    <div class="news-card-body">
+                      <span class="news-meta">Injury update • 1h ago</span>
+                      <h3 class="news-card-title">Star defenseman expected to return next week</h3>
+                      <p class="news-card-text mb-2">Medical staff confirm the player has resumed full training.</p>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <p class="section-title mb-2">Around the rink</p>
+              <div class="latest-item">
+                <span class="latest-title">Goalie sets new franchise record for shutouts</span>
+                <div class="d-flex justify-content-between mt-1">
+                  <span class="latest-time"><i class="fa-regular fa-clock me-1"></i> 2 h ago</span>
+                  <span class="small text-muted">Records</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========== FEATURED VIDEOS & LEAGUES ========== -->
+    <section class="section-wrapper" style="padding-top: 2rem;" id="leagues">
+  <div class="container-lg">
+    <div class="row mb-4">
+      <div class="col-md-8">
+        <p class="section-title mb-1">Highlights</p>
+        <h2 class="section-heading mb-0">Featured videos</h2>
+      </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+      <div class="col-lg-4 col-md-6" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="images/psgreal.png" alt="PSG vs Real Madrid Highlights">
+            <div class="video-play">
+              <button data-bs-toggle="modal" data-bs-target="#videoModal" data-bs-video="https://www.youtube.com/embed/gknej2iJKgw?si=1moWl8_T4CrO4CfJ">
+                <i class="fa-solid fa-play text-light"></i>
+              </button>
+            </div>
+          </div>
+          <div class="news-card-body">
+            <span class="news-meta">3:21 • Champions League</span>
+            <h3 class="news-card-title">All goals from PSG vs Real Madrid</h3>
+            <p class="news-card-text">Watch every key moment from tonight’s blockbuster clash in Paris.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="images/nbamvp.jpg" alt="NBA Highlights">
+            <div class="video-play">
+              <button data-bs-toggle="modal" data-bs-target="#videoModal" data-bs-video="https://www.youtube.com/embed/G_8W2C5eUu4?si=2sZHYe-q_O1qRLYf">
+                <i class="fa-solid fa-play text-light"></i>
+              </button>
+            </div>
+          </div>
+          <div class="news-card-body">
+            <span class="news-meta">6:02 • NBA</span>
+            <h3 class="news-card-title">52-point masterclass from tonight’s MVP</h3>
+            <p class="news-card-text">A breakdown of all the big plays from an insane scoring night.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-md-6" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="300">
+        <div class="video-card">
+          <div class="video-thumb">
+            <img src="images/vballrally.jpg" alt="Volleyball Rallies">
+            <div class="video-play">
+              <button data-bs-toggle="modal" data-bs-target="#videoModal" data-bs-video="https://www.youtube.com/embed/uRHm5Mk_2tQ?si=7CKHGHquoZIrUbcz">
+                <i class="fa-solid fa-play text-light"></i>
+              </button>
+            </div>
+          </div>
+          <div class="news-card-body">
+            <span class="news-meta">4:11 • Volleyball</span>
+            <h3 class="news-card-title">Top 10 rallies from qualifiers</h3>
+            <p class="news-card-text">Unbelievable saves, blocks and spikes from the road to the World Championship.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+        <p class="section-title mb-1">Overview</p>
+        <h2 class="section-heading mb-0">Leagues at a glance</h2>
+      </div>
+    </div>
+
+    <div class="row g-4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+      <div class="col-md-3 col-sm-6">
+        <div class="league-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">Champions League</h6>
+            <span class="league-badge">Football</span>
+          </div>
+          <p class="small mb-1" style="color: gray;">Matchday 5 • Group stage</p>
+          <p class="small mb-2">Real Madrid, PSG, Bayern and Manchester City already through.</p>
+          <p class="small mb-0" style="color: gray;">Next: Barca vs Bayern</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="league-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">NBA</h6>
+            <span class="league-badge">Basketball</span>
+          </div>
+          <p class="small mb-1" style="color: gray;">Regular season</p>
+          <p class="small mb-2">Lakers and Celtics lead their conferences in a tight race.</p>
+          <p class="small mb-0" style="color: gray;">Tonight: Warriors vs Suns</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="league-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">NHL</h6>
+            <span class="league-badge">Hockey</span>
+          </div>
+          <p class="small mb-1" style="color: gray;">Regular season</p>
+          <p class="small mb-2">Maple Leafs extend winning streak to 6 games.</p>
+          <p class="small mb-0" style="color: gray;">Key game: Rangers vs Bruins</p>
+        </div>
+      </div>
+
+      <div class="col-md-3 col-sm-6">
+        <div class="league-card">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h6 class="mb-0">World Championship</h6>
+            <span class="league-badge">Volleyball</span>
+          </div>
+          <p class="small mb-1" style="color: gray;">Qualifiers</p>
+          <p class="small mb-2">Several national teams secure their spot with strong wins.</p>
+          <p class="small mb-0" style="color: gray;">Draw coming next week.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-dark border-0">
+        <div class="modal-header border-0 p-2">
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-0">
+          <div class="ratio ratio-16x9">
+            <iframe src="" id="videoIframe" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- ========== STANDINGS SECTION ========== -->
+    <section class="section-wrapper" id="standings" style="padding-top: 2rem;">
+      <div class="container-lg">
+        <div class="row mb-4">
+          <div class="col-md-8">
+            <p class="section-title mb-1">Standings</p>
+            <h2 class="section-heading mb-0">Table & rankings</h2>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <!-- Football table -->
+          <div class="col-lg-6">
+            <div class="standings-card" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-0">Champions League - Group A</h5>
+                  <small>Football</small>
+                </div>
+                <span class="badge-live" style="background:#22c55e;">Updated</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm table-dark align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">#</th>
+                      <th scope="col">Team</th>
+                      <th scope="col">P</th>
+                      <th scope="col">W</th>
+                      <th scope="col">D</th>
+                      <th scope="col">L</th>
+                      <th scope="col">Pts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Real Madrid</td>
+                      <td>5</td><td>4</td><td>1</td><td>0</td><td>13</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>PSG</td>
+                      <td>5</td><td>3</td><td>1</td><td>1</td><td>10</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Dortmund</td>
+                      <td>5</td><td>1</td><td>1</td><td>3</td><td>4</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Benfica</td>
+                      <td>5</td><td>0</td><td>1</td><td>4</td><td>1</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- NBA table -->
+          <div class="col-lg-6">
+            <div class="standings-card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="500">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-0">NBA - Western Conference</h5>
+                  <small>Basketball</small>
+                </div>
+                <span class="badge-live" style="background:#3b82f6;">Live</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm table-dark align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Team</th>
+                      <th>GP</th>
+                      <th>W</th>
+                      <th>L</th>
+                      <th>Win%</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Lakers</td>
+                      <td>30</td><td>22</td><td>8</td><td>.733</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Nuggets</td>
+                      <td>30</td><td>21</td><td>9</td><td>.700</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Warriors</td>
+                      <td>30</td><td>19</td><td>11</td><td>.633</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Suns</td>
+                      <td>30</td><td>18</td><td>12</td><td>.600</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hockey table -->
+          <div class="col-lg-6">
+            <div class="standings-card" data-aos="fade-right" data-aos-duration="1000" data-aos-delay="300">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-0">NHL - Atlantic Division</h5>
+                  <small>Hockey</small>
+                </div>
+                <span class="badge-live" style="background:#38bdf8;">In progress</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm table-dark align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Team</th>
+                      <th>GP</th>
+                      <th>W</th>
+                      <th>L</th>
+                      <th>Pts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Maple Leafs</td>
+                      <td>28</td><td>19</td><td>7</td><td>41</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Bruins</td>
+                      <td>28</td><td>18</td><td>8</td><td>39</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Rangers</td>
+                      <td>28</td><td>16</td><td>10</td><td>35</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>Canadiens</td>
+                      <td>28</td><td>14</td><td>12</td><td>31</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volleyball table -->
+          <div class="col-lg-6">
+            <div class="standings-card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="500">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <h5 class="mb-0">World Championship Qualifiers</h5>
+                  <small>Volleyball</small>
+                </div>
+                <span class="badge-live" style="background:#f97316;">Stage 2</span>
+              </div>
+              <div class="table-responsive">
+                <table class="table table-sm table-dark align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th>Nation</th>
+                      <th>MP</th>
+                      <th>W</th>
+                      <th>L</th>
+                      <th>Pts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>1</td>
+                      <td>Italy</td>
+                      <td>4</td><td>4</td><td>0</td><td>12</td>
+                    </tr>
+                    <tr>
+                      <td>2</td>
+                      <td>Brazil</td>
+                      <td>4</td><td>3</td><td>1</td><td>9</td>
+                    </tr>
+                    <tr>
+                      <td>3</td>
+                      <td>Poland</td>
+                      <td>4</td><td>2</td><td>2</td><td>6</td>
+                    </tr>
+                    <tr>
+                      <td>4</td>
+                      <td>France</td>
+                      <td>4</td><td>1</td><td>3</td><td>3</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+  <footer class="bg-dark text-light pt-5">
+  <div class="container-lg">
+    <div class="row gy-4">
+
+      <!-- Brand / About -->
+      <div class="col-lg-4 col-md-6">
+        <h5 class="fw-bold mb-3">Sportify News</h5>
+        <p class="text-secondary">
+          Your daily source for the latest sports news, live scores, expert analysis,
+          and exclusive interviews from around the world.
+        </p>
+        <div class="d-flex gap-3">
+          <a href="#" class="text-secondary fs-5"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-secondary fs-5"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-semibold mb-3">Quick Links</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-secondary text-decoration-none">Home</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Latest News</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Live Scores</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Highlights</a></li>
+        </ul>
+      </div>
+
+      <!-- Company -->
+      <div class="col-lg-2 col-md-6">
+        <h6 class="fw-semibold mb-3">Company</h6>
+        <ul class="list-unstyled">
+          <li><a href="#" class="text-secondary text-decoration-none">About Us</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Careers</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Privacy Policy</a></li>
+          <li><a href="#" class="text-secondary text-decoration-none">Terms of Service</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="col-lg-4 col-md-6">
+        <h6 class="fw-semibold mb-3">Subscribe to our Newsletter</h6>
+        <p class="text-secondary">
+          Get breaking sports news delivered straight to your inbox.
+        </p>
+        <form class="d-flex gap-2">
+          <input
+            type="email"
+            class="form-control form-control-sm"
+            placeholder="Enter your email"
+            required
+          />
+          <button class="btn btn-primary btn-sm">Subscribe</button>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="border-secondary my-4">
+
+    <!-- Bottom Bar -->
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between pb-3 gap-2">
+      <div class="text-secondary">
+        © 2025 Sportify News. All rights reserved.
+      </div>
+      <div class="d-flex gap-3">
+        <a href="#" class="text-secondary text-decoration-none">Privacy</a>
+        <a href="#" class="text-secondary text-decoration-none">Terms</a>
+        <a href="#" class="text-secondary text-decoration-none">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+<script>
+  // COUNTDOWN
+  // Function to calculate the next midnight
+function getNextMidnight() {
+  const nextMidnight = new Date();
+  nextMidnight.setHours(24, 0, 0, 0); // Sets time to 00:00:00 of the next day
+  return nextMidnight.getTime();
+}
+
+let countdownDate = getNextMidnight();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  let distance = countdownDate - now;
+
+  // If the countdown is finished, reset to the next midnight
+  if (distance < 0) {
+    countdownDate = getNextMidnight();
+    distance = countdownDate - now;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+  // Update HTML elements
+  const d = document.getElementById("days");
+  const h = document.getElementById("hours");
+  const m = document.getElementById("minutes");
+  const s = document.getElementById("seconds");
+
+  if (d) d.innerHTML = days.toString().padStart(2, "0");
+  if (h) h.innerHTML = hours.toString().padStart(2, "0");
+  if (m) m.innerHTML = minutes.toString().padStart(2, "0");
+  if (s) s.innerHTML = seconds.toString().padStart(2, "0");
+}
+
+// Update every second
+setInterval(updateCountdown, 1000);
+
+// Run immediately on load
+updateCountdown();
+
+  // SCROLL TO NEWS ON "CONTINUE" BUTTON
+  const continueBtn = document.getElementById("continueBtn");
+  if (continueBtn) {
+    continueBtn.addEventListener("click", () => {
+      const newsSection = document.getElementById("news");
+      if (newsSection) {
+        newsSection.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
+  // CATEGORY "PAGES" SWITCHER (LEFT SIDEBAR)
+  const sportLinks = document.querySelectorAll(".sport-link");
+  const sportPages = document.querySelectorAll(".sport-page");
+
+  sportLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      const sport = link.dataset.sport;
+
+      // active state on sidebar
+      sportLinks.forEach(l => l.classList.remove("active"));
+      link.classList.add("active");
+
+      // show matching page
+      sportPages.forEach(page => {
+        if (page.dataset.sport === sport) {
+          page.classList.remove("d-none");
+        } else {
+          page.classList.add("d-none");
+        }
+      });
+    });
+  });
+</script>
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <script>
+    AOS.init({
+  disable: function () {
+    return window.innerWidth < 768; // disable on mobile
+  }
+});
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const videoModal = document.getElementById('videoModal');
+    const videoIframe = document.getElementById('videoIframe');
+
+    videoModal.addEventListener('show.bs.modal', function (event) {
+      const button = event.relatedTarget;
+      const videoSrc = button.getAttribute('data-bs-video');
+      // Set the iframe src to the video URL with autoplay enabled
+      videoIframe.src = videoSrc + "?autoplay=1";
+    });
+
+    videoModal.addEventListener('hide.bs.modal', function () {
+      // Clear the src to stop the video when the modal is closed
+      videoIframe.src = "";
+    });
+  });
+</script>
+</body>
+</html>
